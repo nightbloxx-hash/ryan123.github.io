@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#35304a; --paper:#fbf9f4; --lilac:#e4dcf7; --mint:#d8f0e4; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--paper) repeating-linear-gradient(transparent 0 31px, #dfe3f0 31px 32px); color:var(--ink); font:20px/1.6 'Patrick Hand',cursive; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 24px; }
+  h1,h2,h3 { font-family:'Gaegu',cursive; line-height:1.15; }
+  a { color:var(--ink); }
+  nav { display:flex; gap:24px; padding:24px 0; }
+  header { padding:56px 0; }
+  h1 { font-size:clamp(3rem,11vw,5rem); transform:rotate(-2deg); }
+  section { background:var(--paper); border:3px solid var(--ink); border-radius:18px 6px 22px 8px; box-shadow:6px 6px 0 var(--lilac); padding:28px; margin-bottom:36px; }
+  h2 { font-size:2.2rem; margin-bottom:12px; }
+  .project { background:var(--mint); border:2px dashed var(--ink); border-radius:8px 18px 6px 16px; padding:16px; margin-bottom:16px; }
+  footer { padding:24px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header>
+    <h1>Hi, I’m Ryan.</h1>
+    <p>I build things for the web. This is where I share my projects and what I’m learning.</p>
+  </header>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>Write two or three sentences about yourself: what you study or do, what you enjoy, and what you want to work on next.</p>
+    <p>Skills: HTML, CSS, GitHub</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>This website</h3>
+      <p>My portfolio, built with HTML and CSS and hosted on GitHub Pages.</p>
+    </div>
+    <div class="project">
+      <h3>Your next project</h3>
+      <p>Describe what it does and what you did. <a href="https://github.com/">View code</a></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email me at <a href="mailto:you@example.com">you@example.com</a></p>
+  </section>
+
+  <footer>© 2026 Ryan</footer>
+</div>
+</body>
+</html>
