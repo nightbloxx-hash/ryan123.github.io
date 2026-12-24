@@ -1,16 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
-  <style>
-    body { font-family: sans-serif; text-align: center; padding: 40px; }
-    h1 { color: #2563eb; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0d1326; --panel:#151d36; --line:#2b385f; --text:#e6ebf7; --muted:#9daacb; --accent:#6ee7f9; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font:17px/1.6 'IBM Plex Sans',sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 24px; }
+  h1,h2,h3 { font-family:'Chakra Petch',sans-serif; line-height:1.15; }
+  nav { display:flex; gap:24px; padding:24px 0; }
+  a { color:var(--accent); }
+  nav a { text-decoration:none; }
+  header { padding:72px 0; }
+  h1 { font-size:clamp(2.6rem,9vw,4.5rem); }
+  header p { color:var(--muted); max-width:34em; margin-top:16px; }
+  section { padding:40px 0; border-top:1px solid var(--line); }
+  h2 { font-size:1.7rem; margin-bottom:20px; }
+  .project { background:var(--panel); border-left:3px solid var(--accent); padding:20px; margin-bottom:16px; }
+  .project p { color:var(--muted); }
+  footer { padding:32px 0; color:var(--muted); }
+</style>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <p>This is my first website on GitHub Pages.</p>
+<div class="wrap">
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header>
+    <h1>Hi, I’m Ryan.</h1>
+    <p>I build things for the web. This is where I share my projects and what I’m learning.</p>
+  </header>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>Write two or three sentences about yourself: what you study or do, what you enjoy, and what you want to work on next.</p>
+    <p>Skills: HTML, CSS, GitHub</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>This website</h3>
+      <p>My portfolio, built with HTML and CSS and hosted on GitHub Pages.</p>
+    </div>
+    <div class="project">
+      <h3>Your next project</h3>
+      <p>Describe what it does and what you did. <a href="https://github.com/">View code</a></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email me at <a href="mailto:you@example.com">you@example.com</a></p>
+  </section>
+
+  <footer>© 2026 Ryan</footer>
+</div>
 </body>
 </html>
