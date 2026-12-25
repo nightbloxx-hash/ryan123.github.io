@@ -138,6 +138,20 @@
   #songs { display:grid; gap:6px; max-height:150px; overflow:auto; }
   .track[hidden] { display:none; }
   .panel:has(#musiclist[open]) h2, .panel:has(#musiclist[open]) .deck { display:none; }
+  /* wallpaper stays put while the page scrolls */
+  html { animation:none; }
+  html::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none; background:inherit; animation:wallpaper 24s linear infinite; }
+  @media (prefers-reduced-motion:reduce) { html::before { animation:none; } }
+  /* scroll up button */
+  #toTop { position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom, 0px)); z-index:30; font:inherit; cursor:pointer; background:var(--page); color:var(--ink); border:2px solid var(--edge); border-radius:14px; padding:6px 16px; box-shadow:4px 5px 0 rgba(0,0,0,.2); opacity:0; visibility:hidden; transform:translateY(20px) scale(.8); transition:opacity .25s, transform .25s, visibility .25s; }
+  #toTop.show { opacity:1; visibility:visible; transform:none; }
+  #toTop.show:hover { transform:translateY(-4px); }
+  /* every button reacts */
+  button, nav a, .project a, summary { transition:scale .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, filter .35s ease, opacity .35s ease, visibility .35s !important; }
+  button:hover, nav a:hover, .project a:hover, button:focus-visible, summary:hover { scale:1.07; filter:brightness(1.06); }
+  .track:hover, .game button:hover, summary:hover { scale:1.02; }
+  button:active, nav a:active, .project a:active, summary:active { scale:.92; }
+  button:active, nav a:active, .project a:active, summary:active { transition-duration:.12s !important; }
 </style>
 </head>
 <body>
@@ -175,8 +189,8 @@
         <input type="search" id="songsearch" placeholder="Search a song or artist" aria-label="Search music">
         <div id="songs">
       <button type="button" class="track" data-src="songs/song1.mp3">▶ Keep Going – Caio Klin</button>
-    <button type="button" class="track" data-src="songs/song2.mp3">▶ 千鳥 (Chidori) – ヨルシカ (Yorushika)</button>
-    <button type="button" class="track" data-src="songs/song3.mp3">▶ different class, same boat – Powfu</button>
+    <button type="button" class="track" data-src="songs/song2.mp3">▶ different class, same boat – Powfu</button>
+    <button type="button" class="track" data-src="songs/song3.mp3">▶ 千鳥 (Chidori) – ヨルシカ (Yorushika)</button>
         </div>
         <p id="nomatch" hidden>No songs found.</p>
       </details>
@@ -457,6 +471,15 @@
     });
     document.getElementById('nomatch').hidden = found > 0;
   };
+</script>
+<button type="button" id="toTop">↑ Scroll up</button>
+<script>
+  const toTop = document.getElementById('toTop');
+  const SHOW_AFTER = 400; // pixels scrolled before the button appears
+  const checkScroll = () => toTop.classList.toggle('show', scrollY > SHOW_AFTER);
+  addEventListener('scroll', checkScroll, { passive: true });
+  toTop.onclick = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  checkScroll();
 </script>
 </body>
 </html>
