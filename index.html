@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#35304a; --paper:#fbf9f4; --lilac:#e4dcf7; --mint:#d8f0e4; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--paper) repeating-linear-gradient(transparent 0 31px, #dfe3f0 31px 32px); color:var(--ink); font:20px/1.6 'Patrick Hand',cursive; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 24px; }
+  h1,h2,h3 { font-family:'Gaegu',cursive; line-height:1.15; }
+  a { color:var(--ink); }
+  nav { display:flex; gap:24px; padding:24px 0; }
+  header { padding:56px 0; }
+  h1 { font-size:clamp(3rem,11vw,5rem); transform:rotate(-2deg); }
+  section { background:var(--paper); border:3px solid var(--ink); border-radius:18px 6px 22px 8px; box-shadow:6px 6px 0 var(--lilac); padding:28px; margin-bottom:36px; }
+  h2 { font-size:2.2rem; margin-bottom:12px; }
+  .project { background:var(--mint); border:2px dashed var(--ink); border-radius:8px 18px 6px 16px; padding:16px; margin-bottom:16px; }
+  footer { padding:24px 0; }
+
+  /* notebook and paper sheets */
+  body { background:#d9d3c7; }
+  header, section { position:relative; background:#fffdf7; color:var(--ink); border:2px solid var(--ink); box-shadow:6px 8px 0 rgba(0,0,0,.18); margin-bottom:44px; padding:36px 28px; }
+  header { border-radius:4px; transform:rotate(-.6deg); }
+  header::before { content:""; position:absolute; top:-14px; left:50%; width:110px; height:28px; margin-left:-55px; background:rgba(228,205,140,.75); transform:rotate(2deg); }
+  #about, #contact { padding-left:64px; border-radius:4px 14px 14px 4px; background:linear-gradient(90deg,transparent 46px,#e59a9a 46px 48px,transparent 48px), repeating-linear-gradient(#fffdf7 0 31px,#cfd9ee 31px 32px); }
+  #about::before, #contact::before { content:""; position:absolute; left:14px; top:16px; bottom:16px; width:18px; background:radial-gradient(circle,var(--ink) 6px,transparent 7px) 0 0/18px 40px repeat-y; }
+  #projects { border-radius:2px; background:repeating-linear-gradient(90deg,transparent 0 23px,#dce6e2 23px 24px), repeating-linear-gradient(#fffdf7 0 23px,#dce6e2 23px 24px); transform:rotate(.5deg); }
+  #theme { margin-left:auto; font:inherit; color:var(--ink); background:#fffdf7; border:2px solid var(--ink); border-radius:12px; padding:0 14px; cursor:pointer; }
+  /* dark mode */
+  :root.dark { --ink:#eee9ff; --mint:#263c3a; --lilac:#47396b; }
+  .dark body { background:#14121f; }
+  .dark header, .dark #theme { background:#232033; }
+  .dark #about, .dark #contact { background:linear-gradient(90deg,transparent 46px,#a55d6d 46px 48px,transparent 48px), repeating-linear-gradient(#232033 0 31px,#3c3858 31px 32px); }
+  .dark #projects { background:repeating-linear-gradient(90deg,transparent 0 23px,#34314a 23px 24px), repeating-linear-gradient(#232033 0 23px,#34314a 23px 24px); }
+
+  /* color themes */
+  :root { --ink:#000000; --edge:#2f7d4f; --page:#ffffff; --rule:#e3f1e7; --mint:#eef8f1; --bg:#ffffff; --lilac:#bfe3ca; }
+  :root.dark { --ink:#ffffff; --edge:#8c91b5; --page:#262838; --rule:#383b50; --mint:#303347; --bg:#1b1c28; --lilac:#35374d; }
+  body, .dark body { background:var(--bg); color:var(--ink); }
+  a { color:var(--ink); }
+  header, section, .dark header, #theme, .dark #theme { background:var(--page); color:var(--ink); border-color:var(--edge); }
+  .project { border-color:var(--edge); }
+  #about, #contact, .dark #about, .dark #contact { background:linear-gradient(90deg,transparent 46px,var(--edge) 46px 48px,transparent 48px), repeating-linear-gradient(var(--page) 0 31px,var(--rule) 31px 32px); }
+  #projects, .dark #projects { background:repeating-linear-gradient(90deg,transparent 0 23px,var(--rule) 23px 24px), repeating-linear-gradient(var(--page) 0 23px,var(--rule) 23px 24px); }
+  #about::before, #contact::before { background:radial-gradient(circle,var(--edge) 6px,transparent 7px) 0 0/18px 40px repeat-y; }
+  header::before { background:rgba(125,190,145,.6); }
+  /* floating school things */
+  .float { position:fixed; top:100%; z-index:-1; opacity:.7; pointer-events:none; animation:rise linear infinite; }
+  .dark .float { opacity:.45; }
+  body, .dark body { background:transparent; }
+  html { background:var(--bg); }
+  @keyframes rise { to { transform:translateY(-120vh) rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce) { .float { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <button id="theme" type="button">Switch to dark</button>
+  </nav>
+
+  <header>
+    <h1>Hi, I’m Ryan.</h1>
+    <p>I build things for the web. This is where I share my projects and what I’m learning.</p>
+  </header>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>Write two or three sentences about yourself: what you study or do, what you enjoy, and what you want to work on next.</p>
+    <p>Skills: HTML, CSS, GitHub</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>This website</h3>
+      <p>My portfolio, built with HTML and CSS and hosted on GitHub Pages.</p>
+    </div>
+    <div class="project">
+      <h3>Your next project</h3>
+      <p>Describe what it does and what you did. <a href="https://github.com/">View code</a></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email me at <a href="mailto:you@example.com">you@example.com</a></p>
+  </section>
+
+  <footer>© 2026 Ryan</footer>
+</div>
+<script>
+  const root = document.documentElement, btn = document.getElementById('theme');
+  function setTheme(dark) {
+    root.classList.toggle('dark', dark);
+    btn.textContent = dark ? 'Switch to light' : 'Switch to dark';
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('mode'); } catch (e) {}
+  setTheme(saved === 'dark');
+  btn.onclick = () => {
+    const dark = !root.classList.contains('dark');
+    setTheme(dark);
+    try { localStorage.setItem('mode', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+</script>
+<script>
+  ['✏️','📚','📏','🎒','📓','✂️','🖍️','📐','🍎','🎓','📎','🧮'].forEach((icon, i) => {
+    const el = document.createElement('span');
+    el.className = 'float';
+    el.textContent = icon;
+    el.setAttribute('aria-hidden', 'true');
+    el.style.left = (i * 37 % 95) + '%';
+    el.style.fontSize = (24 + i % 4 * 8) + 'px';
+    el.style.animationDuration = (18 + i % 5 * 4) + 's';
+    el.style.animationDelay = (-i * 2.3) + 's';
+    document.body.appendChild(el);
+  });
+</script>
+</body>
+</html>
